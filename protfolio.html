@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamran Abdullah — Python Developer | AI/ML Enthusiast</title>
+  <meta
+    name="description"
+    content="Portfolio of Kamran Abdullah, Python Developer and AI/ML Enthusiast from Gilgit-Baltistan, Pakistan. Skilled in Python, OOP, File Handling, Flask, NumPy, Pandas, Git, and GitHub."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --accent-secondary: #1d4ed8;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-border: #1e293b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1120px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --bg-elevated: #111827;
+      --bg-subtle: #172033;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-secondary: #60a5fa;
+      --code-bg: #060a11;
+      --code-text: #e2e8f0;
+      --code-border: #1e293b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 45px -15px rgba(0, 0, 0, 0.6);
+      --nav-bg: rgba(9, 13, 22, 0.85);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Subtle top radial accent */
+    .page-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(15, 118, 110, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(29, 78, 216, 0.07), transparent 42%);
+    }
+
+    [data-theme="dark"] .page-glow {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(96, 165, 250, 0.08), transparent 42%);
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .brand-mark {
+      color: #06211e;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.925rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #05221e;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(15, 118, 110, 0.18);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.35rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-description {
+      margin: 0 0 24px;
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 28px;
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Hero Portrait */
+    .hero-portrait-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .portrait-card {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 22px;
+      padding: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .portrait-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 23px;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--accent), rgba(29, 78, 216, 0.35), transparent 72%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .portrait-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.6;
+      background: var(--bg-subtle);
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 0.82rem;
+    }
+
+    .portrait-badge-title {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .portrait-badge-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: #5eead4;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Code Card */
+    .code-card {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--code-border);
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .code-body {
+      padding: 20px 22px;
+      font-size: 0.84rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    .code-line {
+      white-space: pre;
+    }
+
+    .tok-kw { color: #c084fc; }
+    .tok-cls { color: #38bdf8; }
+    .tok-fn { color: #60a5fa; }
+    .tok-str { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-com { color: #64748b; }
+    .tok-prop { color: #e2e8f0; }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 65ch;
+      font-size: 0.98rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .summary-text {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.01rem;
+      line-height: 1.8;
+    }
+
+    .objective-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+    }
+
+    .objective-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .objective-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .mini-title {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .chip-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(15, 118, 110, 0.2);
+      font-weight: 600;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skill-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .skill-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-index {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .project-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .project-points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .project-points li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .project-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .github-banner {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px 28px;
+    }
+
+    .github-banner h4 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .github-banner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Education */
+    .edu-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .edu-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .edu-badge {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .edu-main h3 {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .edu-school {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .edu-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .contact-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .contact-value {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 14px 24px 20px;
+      background: var(--bg-elevated);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-nav a {
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .about-meta-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-card {
+        max-width: 320px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .hero-cta,
+      .contact-form-card,
+      .page-glow,
+      .toast {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .card,
+      .code-card,
+      .portrait-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">KA</span>
+        <span>Kamran Abdullah</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle Light / Dark Mode"
+        >
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Hire / Contact</a>
+
+        <button
+          id="menuToggle"
+          class="icon-btn menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Seeking Internship &amp; Entry-Level Opportunities
+          </div>
+
+          <h1>Kamran Abdullah</h1>
+          <p class="hero-subtitle">Python Developer | AI/ML Enthusiast</p>
+
+          <p class="hero-description">
+            Computer Science graduate with a strong foundation in Python programming and a growing
+            passion for Artificial Intelligence, Machine Learning, Data Science, and Software Development.
+          </p>
+
+          <div class="hero-meta">
+            <span class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Gilgit-Baltistan, Pakistan
+            </span>
+            <span class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              kamran.abdullah.006@gmail.com
+            </span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              View Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/kamranabullah-py/01-ai-python"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              GitHub
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/kamran-abdullah-dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait Showcase -->
+        <div class="hero-portrait-wrap">
+          <figure class="portrait-card">
+            <div class="portrait-frame">
+              <img
+                src="profile.jpeg"
+                alt="Portrait of Kamran Abdullah, Python Developer and AI/ML Enthusiast"
+              />
+              <figcaption class="portrait-badge">
+                <span class="portrait-badge-title">Kamran Abdullah</span>
+                <span class="portrait-badge-sub">Python &middot; AI/ML</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 / Overview</span>
+          <h2 class="section-title">Professional Summary</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <p class="summary-text">
+              Computer Science graduate with a strong foundation in Python programming and a growing
+              interest in Artificial Intelligence and Machine Learning. Familiar with Object-Oriented
+              Programming (OOP), file handling, and Python libraries and frameworks, including Flask,
+              NumPy, and Pandas. Developed practical Python projects to strengthen programming and
+              problem-solving skills. Eager to learn new technologies, gain professional experience,
+              and contribute to software development projects.
+            </p>
+
+            <div class="objective-box">
+              <div class="objective-label">Career Objective</div>
+              <p>
+                Seeking internship and entry-level opportunities in Python Development and Artificial
+                Intelligence.
+              </p>
+            </div>
+          </div>
+
+          <!-- Code Profile Card -->
+          <div class="code-card" aria-label="Python Developer Profile Preview">
+            <div class="code-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <span>kamran_profile.py</span>
+            </div>
+            <div class="code-body">
+              <div class="code-line"><span class="tok-kw">class</span> <span class="tok-cls">DeveloperProfile</span>:</div>
+              <div class="code-line">    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(<span class="tok-prop">self</span>):</div>
+              <div class="code-line">        <span class="tok-prop">self</span>.name = <span class="tok-str">"Kamran Abdullah"</span></div>
+              <div class="code-line">        <span class="tok-prop">self</span>.role = <span class="tok-str">"Python Developer"</span></div>
+              <div class="code-line">        <span class="tok-prop">self</span>.location = <span class="tok-str">"Gilgit-Baltistan, PK"</span></div>
+              <div class="code-line">        <span class="tok-prop">self</span>.stack = [</div>
+              <div class="code-line">            <span class="tok-str">"Python"</span>, <span class="tok-str">"OOP"</span>, <span class="tok-str">"Flask"</span>,</div>
+              <div class="code-line">            <span class="tok-str">"NumPy"</span>, <span class="tok-str">"Pandas"</span>, <span class="tok-str">"Git"</span></div>
+              <div class="code-line">        ]</div>
+              <div class="code-line">        <span class="tok-prop">self</span>.focus = [</div>
+              <div class="code-line">            <span class="tok-str">"Artificial Intelligence"</span>,</div>
+              <div class="code-line">            <span class="tok-str">"Machine Learning"</span>,</div>
+              <div class="code-line">            <span class="tok-str">"Data Science"</span></div>
+              <div class="code-line">        ]</div>
+              <div class="code-line">        <span class="tok-prop">self</span>.open_to_work = <span class="tok-num">True</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-meta-grid">
+          <div class="card">
+            <h3 class="mini-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              Areas of Interest
+            </h3>
+            <div class="chip-group">
+              <span class="chip chip-accent">Artificial Intelligence</span>
+              <span class="chip chip-accent">Machine Learning</span>
+              <span class="chip">Data Science</span>
+              <span class="chip">Software Development</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="mini-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              Languages
+            </h3>
+            <div class="chip-group">
+              <span class="chip">Balti</span>
+              <span class="chip">Urdu</span>
+              <span class="chip">English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 / Capabilities</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-desc">
+            Core programming fundamentals, Python ecosystem tools, version control workflows, and
+            analytical strengths.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Programming Language</h3>
+            <div class="skill-list">
+              <span class="chip chip-accent">Python</span>
+            </div>
+          </div>
+
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+            <h3>Programming Concepts</h3>
+            <div class="skill-list">
+              <span class="chip">Object-Oriented Programming (OOP)</span>
+              <span class="chip">File Handling</span>
+            </div>
+          </div>
+
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <h3>Frameworks &amp; Libraries</h3>
+            <div class="skill-list">
+              <span class="chip chip-accent">Flask</span>
+              <span class="chip">NumPy</span>
+              <span class="chip">Pandas</span>
+            </div>
+          </div>
+
+          <div class="card skill-card">
+            <div class="skill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="3"></circle>
+                <circle cx="6" cy="6" r="3"></circle>
+                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+                <line x1="6" y1="9" x2="6" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Version Control</h3>
+            <div class="skill-list">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+            </div>
+          </div>
+
+          <div class="card skill-card" style="grid-column: span 1;">
+            <div class="skill-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+              </svg>
+            </div>
+            <h3>Soft Skills</h3>
+            <div class="skill-list">
+              <span class="chip">Problem-Solving</span>
+              <span class="chip">Logical Thinking</span>
+              <span class="chip">Continuous Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 / Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">
+            Practical Python applications built to reinforce object-oriented design, data
+            persistence, and structured record management.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="card project-card">
+            <div>
+              <div class="project-top">
+                <span class="project-index">PROJECT 01</span>
+              </div>
+              <h3>Mini Bank Management System</h3>
+              <ul class="project-points">
+                <li>Developed a Python-based banking application using Object-Oriented Programming (OOP).</li>
+                <li>Implemented file handling for storing and managing application data.</li>
+                <li>Applied programming fundamentals to organize banking operations.</li>
+              </ul>
+            </div>
+
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="chip chip-accent">Python</span>
+                <span class="chip">OOP</span>
+                <span class="chip">File Handling</span>
+              </div>
+              <a
+                href="https://github.com/kamranabdullah-py"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
+                GitHub Repo
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project-card">
+            <div>
+              <div class="project-top">
+                <span class="project-index">PROJECT 02</span>
+              </div>
+              <h3>Student Management System</h3>
+              <ul class="project-points">
+                <li>Developed a student management application using Python.</li>
+                <li>Practiced managing and organizing student records.</li>
+                <li>Applied Python programming concepts to build the application.</li>
+              </ul>
+            </div>
+
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="chip chip-accent">Python</span>
+                <span class="chip">Record Management</span>
+              </div>
+              <a
+                href="https://github.com/kamranabullah-py/01-ai-python"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
+                GitHub Repo
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="github-banner">
+          <div>
+            <h4>Explore More Code on GitHub</h4>
+            <p>View source code, ongoing practice projects, and Python repositories.</p>
+          </div>
+          <a
+            href="https://github.com/kamranabullah-py/01-ai-python"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            github.com/kamranabdullah-py
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 / Academic Background</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="card edu-card">
+          <div class="edu-main">
+            <div class="edu-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Intermediate in Computer Science (ICS)</h3>
+              <p class="edu-school">Public School and College Skardu</p>
+            </div>
+          </div>
+
+          <div class="edu-year">
+            <span>Completion Year: 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 / Connect</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-desc">
+            Open to internship and entry-level opportunities in Python Development and Artificial
+            Intelligence. Reach out directly via email or connect on LinkedIn and GitHub.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3 class="mini-title" style="margin-bottom: 18px;">Direct Contact Details</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <div class="contact-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-label">Email</div>
+                    <a href="mailto:kamran.abdullah.006@gmail.com" class="contact-value">
+                      kamran.abdullah.006@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <button
+                  id="copyEmailBtn"
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  title="Copy email address"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <a
+                href="https://github.com/kamranabullah-py/01-ai-python"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item"
+              >
+                <div class="contact-item-left">
+                  <div class="contact-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-label">GitHub</div>
+                    <div class="contact-value">github.com/kamranabdullah-py</div>
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/kamran-abdullah-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item"
+              >
+                <div class="contact-item-left">
+                  <div class="contact-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-value">linkedin.com/in/kamran-abdullah-dev</div>
+                  </div>
+                </div>
+              </a>
+
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <div class="contact-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-label">Location</div>
+                    <div class="contact-value">Gilgit-Baltistan, Pakistan</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mailto Message Composer -->
+          <div class="card contact-form-card">
+            <h3 class="mini-title" style="margin-bottom: 18px;">Send a Quick Message</h3>
+            <form id="contactForm" class="form-grid">
+              <div class="field">
+                <label for="senderName">Your Name</label>
+                <input id="senderName" type="text" placeholder="e.g., Hiring Manager" required />
+              </div>
+
+              <div class="field">
+                <label for="messageSubject">Subject</label>
+                <input
+                  id="messageSubject"
+                  type="text"
+                  placeholder="e.g., Python Developer Internship Opportunity"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="messageBody">Message</label>
+                <textarea
+                  id="messageBody"
+                  placeholder="Write your message for Kamran Abdullah..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Open in Email Client
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Kamran Abdullah. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <a href="https://github.com/kamranabullah-py/01-ai-python" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kamran-abdullah-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:kamran.abdullah.006@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      const contactForm = document.getElementById("contactForm");
+      const toast = document.getElementById("toast");
+
+      const sunSvg =
+        '<circle cx="12" cy="12" r="5"></circle>' +
+        '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+        '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+        '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+        '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+        '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+        '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+        '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+        '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+      const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          themeIcon.innerHTML = sunSvg;
+        } else {
+          root.removeAttribute("data-theme");
+          themeIcon.innerHTML = moonSvg;
+        }
+      }
+
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        applyTheme(nextTheme);
+        localStorage.setItem("portfolio-theme", nextTheme);
+      });
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = mobileNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2400);
+      }
+
+      copyEmailBtn.addEventListener("click", function () {
+        const email = "kamran.abdullah.006@gmail.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(
+            function () {
+              showToast("Email copied to clipboard");
+            },
+            function () {
+              showToast(email);
+            }
+          );
+        } else {
+          showToast(email);
+        }
+      });
+
+      contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const subject = document.getElementById("messageSubject").value.trim();
+        const body = document.getElementById("messageBody").value.trim();
+
+        const fullBody = "Hi Kamran,\n\n" + body + "\n\nBest regards,\n" + name;
+        const mailtoUrl =
+          "mailto:kamran.abdullah.006@gmail.com?subject=" +
+          encodeURIComponent(subject) +
+          "&body=" +
+          encodeURIComponent(fullBody);
+
+        window.location.href = mailtoUrl;
+      });
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
